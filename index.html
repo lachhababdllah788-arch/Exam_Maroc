@@ -1,0 +1,719 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>الامتحانات المغربية | أكبر منصة للامتحانات الجهوية والوطنية مع التصحيح</title>
+    <meta name="description" content="أكبر مجموعة من الامتحانات الجهوية والوطنية المغربية مع التصحيح لجميع المستويات: الثالثة إعدادي، الأولى بكالوريا، الثانية بكالوريا. تحميل مباشر PDF مجاني.">
+    <meta name="keywords" content="امتحانات جهوية, امتحانات وطنية, المغرب, الثالثة اعدادي, بكالوريا, تصحيح الامتحانات, نماذج امتحانات">
+    <meta name="author" content="موقع الامتحانات المغربية">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', 'Tahoma', 'Traditional Arabic', Arial, sans-serif;
+            background: #f5f7fb;
+            direction: rtl;
+        }
+
+        /* Header */
+        .header {
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            color: white;
+            padding: 25px 20px;
+            text-align: center;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+        }
+
+        .header h1 {
+            font-size: 2.2em;
+            margin-bottom: 10px;
+        }
+
+        .header h1 span {
+            color: #ffd700;
+        }
+
+        .header p {
+            font-size: 1.1em;
+            opacity: 0.9;
+        }
+
+        .stats-bar {
+            background: rgba(255,255,255,0.15);
+            border-radius: 50px;
+            padding: 10px 20px;
+            display: inline-flex;
+            gap: 30px;
+            margin-top: 15px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .stat-item {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        /* Search */
+        .search-section {
+            max-width: 800px;
+            margin: -25px auto 20px;
+            padding: 0 20px;
+            position: relative;
+            z-index: 10;
+        }
+
+        .search-box {
+            display: flex;
+            gap: 10px;
+            background: white;
+            border-radius: 60px;
+            padding: 5px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+        }
+
+        .search-box input {
+            flex: 1;
+            padding: 18px 25px;
+            border: none;
+            border-radius: 60px;
+            font-size: 1.1em;
+            outline: none;
+            font-family: inherit;
+        }
+
+        .search-box button {
+            background: #2a5298;
+            color: white;
+            border: none;
+            padding: 0 30px;
+            border-radius: 50px;
+            cursor: pointer;
+            font-size: 1.1em;
+            font-weight: bold;
+            transition: all 0.3s;
+        }
+
+        .search-box button:hover {
+            background: #1e3c72;
+            transform: scale(1.02);
+        }
+
+        /* Level Tabs */
+        .level-tabs {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin: 30px 20px;
+        }
+
+        .level-btn {
+            background: white;
+            border: 2px solid #2a5298;
+            padding: 12px 30px;
+            font-size: 1em;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-weight: bold;
+            font-family: inherit;
+        }
+
+        .level-btn.active {
+            background: #2a5298;
+            color: white;
+            box-shadow: 0 5px 15px rgba(42,82,152,0.3);
+        }
+
+        .level-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        /* Main Container */
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        /* Subjects Grid */
+        .subjects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 25px;
+        }
+
+        .subject-card {
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+            transition: all 0.3s;
+        }
+
+        .subject-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+        }
+
+        .subject-header {
+            background: linear-gradient(135deg, #2a5298 0%, #1e3c72 100%);
+            color: white;
+            padding: 20px;
+            text-align: center;
+        }
+
+        .subject-icon {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+
+        .subject-header h3 {
+            font-size: 1.3em;
+        }
+
+        .exams-list {
+            padding: 15px;
+            max-height: 400px;
+            overflow-y: auto;
+        }
+
+        .exam-item {
+            padding: 12px;
+            border-bottom: 1px solid #eee;
+            transition: background 0.3s;
+        }
+
+        .exam-item:hover {
+            background: #f8f9ff;
+        }
+
+        .exam-info {
+            margin-bottom: 8px;
+        }
+
+        .exam-title {
+            font-weight: bold;
+            color: #333;
+            font-size: 0.95em;
+        }
+
+        .exam-year {
+            color: #2a5298;
+            font-size: 0.8em;
+            margin-top: 4px;
+        }
+
+        .exam-actions {
+            display: flex;
+            gap: 8px;
+            margin-top: 8px;
+        }
+
+        .btn-download {
+            background: #27ae60;
+            color: white;
+            border: none;
+            padding: 6px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 0.8em;
+            transition: all 0.3s;
+        }
+
+        .btn-download:hover {
+            background: #219a52;
+            transform: scale(1.02);
+        }
+
+        .btn-correct {
+            background: #3498db;
+        }
+
+        .btn-correct:hover {
+            background: #2980b9;
+        }
+
+        /* Add Exam Section (Admin) */
+        .admin-section {
+            background: white;
+            border-radius: 20px;
+            padding: 30px;
+            margin-top: 40px;
+            border: 2px dashed #2a5298;
+        }
+
+        .admin-section h3 {
+            color: #2a5298;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .admin-form {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .admin-form input, .admin-form select {
+            padding: 12px;
+            border: 2px solid #ddd;
+            border-radius: 10px;
+            font-family: inherit;
+        }
+
+        .admin-form input:focus {
+            border-color: #2a5298;
+            outline: none;
+        }
+
+        .btn-add {
+            background: #2a5298;
+            color: white;
+            padding: 12px 25px;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        .btn-add:hover {
+            background: #1e3c72;
+        }
+
+        /* Ads Banner */
+        .ads-banner {
+            background: linear-gradient(135deg, #f39c12 0%, #e67e22 100%);
+            color: white;
+            padding: 15px;
+            text-align: center;
+            margin: 30px 0;
+            border-radius: 15px;
+            cursor: pointer;
+            transition: transform 0.3s;
+        }
+
+        .ads-banner:hover {
+            transform: scale(1.01);
+        }
+
+        /* Request Form */
+        .request-section {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border-radius: 20px;
+            padding: 30px;
+            margin-top: 30px;
+            text-align: center;
+        }
+
+        .request-section input {
+            width: 100%;
+            max-width: 500px;
+            padding: 15px;
+            margin: 15px;
+            border: none;
+            border-radius: 50px;
+            font-family: inherit;
+        }
+
+        .request-section button {
+            background: #ffd700;
+            color: #333;
+            padding: 12px 30px;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: bold;
+            font-size: 1em;
+        }
+
+        /* Footer */
+        .footer {
+            background: #1a1a2e;
+            color: white;
+            text-align: center;
+            padding: 30px;
+            margin-top: 50px;
+        }
+
+        .footer a {
+            color: #ffd700;
+            text-decoration: none;
+        }
+
+        /* Loading */
+        .loading {
+            text-align: center;
+            padding: 50px;
+            font-size: 1.5em;
+            color: #2a5298;
+        }
+
+        @media (max-width: 768px) {
+            .header h1 { font-size: 1.5em; }
+            .stats-bar { font-size: 0.8em; gap: 15px; }
+            .subjects-grid { grid-template-columns: 1fr; }
+            .level-btn { padding: 8px 16px; font-size: 0.9em; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="header">
+    <h1>📚 <span>الامتحانات المغربية</span></h1>
+    <p>أكبر منصة للامتحانات الجهوية والوطنية مع التصحيح - جميع المستويات والمواد</p>
+    <div class="stats-bar">
+        <div class="stat-item">📄 <span id="examCount">0</span> امتحان</div>
+        <div class="stat-item">📥 <span id="downloadCount">0</span> تحميل</div>
+        <div class="stat-item">🌟 مجاني 100%</div>
+    </div>
+</div>
+
+<div class="search-section">
+    <div class="search-box">
+        <input type="text" id="searchInput" placeholder="🔍 ابحث عن امتحان... (مثال: رياضيات الدار البيضاء 2024)">
+        <button onclick="searchExams()">بحث</button>
+    </div>
+</div>
+
+<div class="level-tabs">
+    <button class="level-btn active" data-level="all">📌 جميع المستويات</button>
+    <button class="level-btn" data-level="3eme">🎓 الثالثة إعدادي</button>
+    <button class="level-btn" data-level="1bac">📖 الأولى بكالوريا</button>
+    <button class="level-btn" data-level="2bac">🏆 الثانية بكالوريا</button>
+</div>
+
+<div class="container" id="examsContainer">
+    <div class="loading">⏳ جاري تحميل الامتحانات...</div>
+</div>
+
+<!-- إعلان -->
+<div class="ads-banner" onclick="window.open('https://wa.me/212600000000', '_blank')">
+    📢 📚 دروس خصوصية أونلاين مع أفضل الأساتذة | سجل الآن واحصل على خصم 30% 📢
+</div>
+
+<!-- طلب امتحان -->
+<div class="request-section">
+    <h3>📌 لم تجد الامتحان الذي تبحث عنه؟</h3>
+    <p>اطلبه الآن وسنضيفه خلال 24 ساعة مجاناً</p>
+    <input type="text" id="requestExam" placeholder="مثال: امتحان الرياضيات جهة فاس 2024 مع التصحيح">
+    <button onclick="requestNewExam()">📩 أطلب الامتحان</button>
+</div>
+
+<!-- قسم الإدارة (لإضافة امتحانات جديدة) -->
+<div class="admin-section" id="adminSection" style="display: none;">
+    <h3>🔧 لوحة تحكم المدير - إضافة امتحان جديد</h3>
+    <div class="admin-form">
+        <select id="newLevel">
+            <option value="3eme">الثالثة إعدادي</option>
+            <option value="1bac">الأولى بكالوريا</option>
+            <option value="2bac">الثانية بكالوريا</option>
+        </select>
+        <input type="text" id="newSubject" placeholder="المادة (مثال: الرياضيات)">
+        <input type="text" id="newTitle" placeholder="عنوان الامتحان">
+        <input type="text" id="newYear" placeholder="السنة (مثال: يونيو 2024)">
+        <input type="text" id="newDriveId" placeholder="رابط التحميل أو ID Google Drive">
+        <button class="btn-add" onclick="addNewExam()">➕ إضافة الامتحان</button>
+    </div>
+    <p style="font-size: 0.8em; color: #666; margin-top: 10px;">
+        💡 لإظهار لوحة التحكم: اضغط 5 مرات سريعة على شعار الموقع في الأعلى
+    </p>
+</div>
+
+<div class="footer">
+    <p>© 2025 موقع الامتحانات المغربية - جميع الحقوق محفوظة</p>
+    <p style="margin-top: 10px;">📧 للتواصل: exams.maroc@gmail.com | 📱 واتساب: 212600000000+</p>
+    <p style="margin-top: 10px; font-size: 0.8em;">
+        <a href="#">سياسة الخصوصية</a> | <a href="#">اتصل بنا</a>
+    </p>
+</div>
+
+<script>
+    // ========== قاعدة بيانات الامتحانات (يمكنك إضافة المزيد) ==========
+    let examsDatabase = [
+        // الثالثة إعدادي - الرياضيات
+        { id: 1, level: "3eme", subject: "الرياضيات", title: "الامتحان الجهوي - جهة الدار البيضاء", year: "يونيو 2024", driveId: "", hasCorrection: false, correctionId: "" },
+        { id: 2, level: "3eme", subject: "الرياضيات", title: "الامتحان الجهوي - جهة الرباط سلا", year: "يونيو 2024", driveId: "", hasCorrection: true, correctionId: "" },
+        { id: 3, level: "3eme", subject: "الرياضيات", title: "الامتحان الجهوي - جهة فاس مكناس", year: "يونيو 2023", driveId: "", hasCorrection: false, correctionId: "" },
+        
+        // الثالثة إعدادي - اللغة العربية
+        { id: 4, level: "3eme", subject: "اللغة العربية", title: "الامتحان الجهوي - جهة مراكش آسفي", year: "يونيو 2024", driveId: "", hasCorrection: true, correctionId: "" },
+        { id: 5, level: "3eme", subject: "اللغة العربية", title: "الامتحان الجهوي - جهة طنجة تطوان", year: "يونيو 2024", driveId: "", hasCorrection: false, correctionId: "" },
+        
+        // الثالثة إعدادي - الفرنسية
+        { id: 6, level: "3eme", subject: "اللغة الفرنسية", title: "Examen régional - Casablanca", year: "Juin 2024", driveId: "", hasCorrection: true, correctionId: "" },
+        
+        // الثالثة إعدادي - الاجتماعيات
+        { id: 7, level: "3eme", subject: "الاجتماعيات", title: "الامتحان الجهوي - جهة سوس ماسة", year: "يونيو 2024", driveId: "", hasCorrection: false, correctionId: "" },
+        
+        // الثالثة إعدادي - الفيزياء
+        { id: 8, level: "3eme", subject: "الفيزياء والكيمياء", title: "الامتحان الجهوي - جهة الشرق", year: "يونيو 2024", driveId: "", hasCorrection: true, correctionId: "" },
+        
+        // الثالثة إعدادي - علوم الحياة
+        { id: 9, level: "3eme", subject: "علوم الحياة والأرض", title: "الامتحان الجهوي - جهة بني ملال", year: "يونيو 2024", driveId: "", hasCorrection: false, correctionId: "" },
+        
+        // الأولى بكالوريا
+        { id: 10, level: "1bac", subject: "الرياضيات", title: "الامتحان الوطني - مسلك العلوم", year: "2024", driveId: "", hasCorrection: true, correctionId: "" },
+        { id: 11, level: "1bac", subject: "الفيزياء", title: "الامتحان الوطني - الفيزياء", year: "2024", driveId: "", hasCorrection: false, correctionId: "" },
+        { id: 12, level: "1bac", subject: "العربية", title: "الامتحان الوطني - اللغة العربية", year: "2024", driveId: "", hasCorrection: true, correctionId: "" },
+        
+        // الثانية بكالوريا - علوم تجريبية
+        { id: 13, level: "2bac", subject: "الرياضيات", title: "الامتحان الوطني - شعبة العلوم التجريبية", year: "2024", driveId: "", hasCorrection: true, correctionId: "" },
+        { id: 14, level: "2bac", subject: "الفيزياء والكيمياء", title: "الامتحان الوطني - الفيزياء", year: "2024", driveId: "", hasCorrection: true, correctionId: "" },
+        { id: 15, level: "2bac", subject: "علوم الحياة والأرض", title: "الامتحان الوطني - SVT", year: "2024", driveId: "", hasCorrection: false, correctionId: "" },
+        { id: 16, level: "2bac", subject: "الفلسفة", title: "الامتحان الوطني - الفلسفة", year: "2024", driveId: "", hasCorrection: true, correctionId: "" },
+        
+        // الثانية بكالوريا - آداب
+        { id: 17, level: "2bac", subject: "اللغة العربية", title: "الامتحان الوطني - شعبة الآداب", year: "2024", driveId: "", hasCorrection: true, correctionId: "" },
+        { id: 18, level: "2bac", subject: "التاريخ والجغرافيا", title: "الامتحان الوطني - الاجتماعيات", year: "2024", driveId: "", hasCorrection: false, correctionId: "" },
+        { id: 19, level: "2bac", subject: "الإنجليزية", title: "الامتحان الوطني - اللغة الإنجليزية", year: "2024", driveId: "", hasCorrection: true, correctionId: "" },
+    ];
+
+    // تحميل البيانات المحفوظة
+    function loadData() {
+        const saved = localStorage.getItem('examsDatabase');
+        if (saved) {
+            examsDatabase = JSON.parse(saved);
+        }
+        
+        let downloads = localStorage.getItem('totalDownloads');
+        if (downloads) {
+            document.getElementById('downloadCount').innerText = downloads;
+        }
+        
+        document.getElementById('examCount').innerText = examsDatabase.length;
+    }
+    
+    function saveData() {
+        localStorage.setItem('examsDatabase', JSON.stringify(examsDatabase));
+        document.getElementById('examCount').innerText = examsDatabase.length;
+    }
+    
+    // أيقونات المواد
+    const subjectIcons = {
+        "الرياضيات": "📐",
+        "اللغة العربية": "📖",
+        "اللغة الفرنسية": "🇫🇷",
+        "الاجتماعيات": "🌍",
+        "الفيزياء والكيمياء": "⚡",
+        "الفيزياء": "⚡",
+        "علوم الحياة والأرض": "🔬",
+        "الفلسفة": "💭",
+        "التاريخ والجغرافيا": "🗺️",
+        "الإنجليزية": "🇬🇧",
+        "العربية": "📖"
+    };
+    
+    let currentLevel = "all";
+    let currentSearch = "";
+    
+    function groupBySubject(exams) {
+        const grouped = {};
+        exams.forEach(exam => {
+            if (!grouped[exam.subject]) grouped[exam.subject] = [];
+            grouped[exam.subject].push(exam);
+        });
+        return grouped;
+    }
+    
+    function filterExams() {
+        let filtered = examsDatabase;
+        if (currentLevel !== "all") {
+            filtered = filtered.filter(e => e.level === currentLevel);
+        }
+        if (currentSearch.trim()) {
+            const term = currentSearch.toLowerCase();
+            filtered = filtered.filter(e => 
+                e.title.toLowerCase().includes(term) ||
+                e.subject.toLowerCase().includes(term) ||
+                e.year.toLowerCase().includes(term)
+            );
+        }
+        return filtered;
+    }
+    
+    function downloadExam(driveId, title, isCorrection = false) {
+        if (!driveId || driveId === "") {
+            alert(`⚠️ عذراً، ${isCorrection ? 'التصحيح' : 'الامتحان'} غير متوفر حالياً.\n📧 راسلنا على exams.maroc@gmail.com وسنضيفه قريباً.`);
+            return;
+        }
+        
+        let url = driveId;
+        if (driveId.includes('drive.google.com')) {
+            // إذا كان رابط Google Drive كاملاً
+            url = driveId;
+        } else if (driveId.length > 10 && !driveId.includes('http')) {
+            // إذا كان مجرد ID
+            url = `https://drive.google.com/uc?export=download&id=${driveId}`;
+        }
+        
+        window.open(url, '_blank');
+        
+        // تسجيل التحميل
+        let total = parseInt(localStorage.getItem('totalDownloads') || '0') + 1;
+        localStorage.setItem('totalDownloads', total);
+        document.getElementById('downloadCount').innerText = total;
+        
+        // تسجيل تفاصيل التحميل
+        let downloads = JSON.parse(localStorage.getItem('downloadHistory') || '[]');
+        downloads.push({
+            title: title,
+            type: isCorrection ? 'تصحيح' : 'امتحان',
+            date: new Date().toLocaleString('ar-EG')
+        });
+        localStorage.setItem('downloadHistory', JSON.stringify(downloads));
+    }
+    
+    function renderExams() {
+        const filtered = filterExams();
+        const grouped = groupBySubject(filtered);
+        const container = document.getElementById("examsContainer");
+        
+        if (Object.keys(grouped).length === 0) {
+            container.innerHTML = `
+                <div style="text-align: center; padding: 60px; background: white; border-radius: 20px;">
+                    <h3>😅 لا توجد نتائج مطابقة لبحثك</h3>
+                    <p>جرب البحث بكلمات أخرى أو اطلب الامتحان من خلال النموذج أدناه</p>
+                </div>
+            `;
+            return;
+        }
+        
+        container.innerHTML = `
+            <div class="subjects-grid">
+                ${Object.entries(grouped).map(([subject, exams]) => `
+                    <div class="subject-card">
+                        <div class="subject-header">
+                            <div class="subject-icon">${subjectIcons[subject] || "📚"}</div>
+                            <h3>${subject}</h3>
+                        </div>
+                        <div class="exams-list">
+                            ${exams.map(exam => `
+                                <div class="exam-item">
+                                    <div class="exam-info">
+                                        <div class="exam-title">📄 ${exam.title}</div>
+                                        <div class="exam-year">📅 ${exam.year}</div>
+                                    </div>
+                                    <div class="exam-actions">
+                                        <button class="btn-download" onclick="downloadExam('${exam.driveId}', '${exam.title}', false)">
+                                            📥 تحميل الامتحان
+                                        </button>
+                                        ${exam.hasCorrection ? `
+                                            <button class="btn-download btn-correct" onclick="downloadExam('${exam.correctionId}', 'تصحيح ${exam.title}', true)">
+                                                📖 تحميل التصحيح
+                                            </button>
+                                        ` : ''}
+                                    </div>
+                                </div>
+                            `).join('')}
+                        </div>
+                    </div>
+                `).join('')}
+            </div>
+        `;
+    }
+    
+    function searchExams() {
+        currentSearch = document.getElementById('searchInput').value;
+        renderExams();
+    }
+    
+    function requestNewExam() {
+        const request = document.getElementById('requestExam').value;
+        if (!request.trim()) {
+            alert('الرجاء كتابة الامتحان الذي تبحث عنه');
+            return;
+        }
+        
+        let requests = JSON.parse(localStorage.getItem('examRequests') || '[]');
+        requests.push({
+            request: request,
+            date: new Date().toLocaleString('ar-EG'),
+            status: 'قيد المراجعة'
+        });
+        localStorage.setItem('examRequests', JSON.stringify(requests));
+        
+        alert(`✅ تم استلام طلبك: "${request}"\n\nسنضيف الامتحان خلال 24 ساعة إن شاء الله.\nسيتم إشعارك عند الإضافة.`);
+        document.getElementById('requestExam').value = '';
+    }
+    
+    function addNewExam() {
+        const newExam = {
+            id: examsDatabase.length + 1,
+            level: document.getElementById('newLevel').value,
+            subject: document.getElementById('newSubject').value,
+            title: document.getElementById('newTitle').value,
+            year: document.getElementById('newYear').value,
+            driveId: document.getElementById('newDriveId').value,
+            hasCorrection: false,
+            correctionId: ""
+        };
+        
+        if (!newExam.subject || !newExam.title) {
+            alert('الرجاء ملء جميع الحقول');
+            return;
+        }
+        
+        examsDatabase.push(newExam);
+        saveData();
+        renderExams();
+        
+        // تفريغ الحقول
+        document.getElementById('newSubject').value = '';
+        document.getElementById('newTitle').value = '';
+        document.getElementById('newYear').value = '';
+        document.getElementById('newDriveId').value = '';
+        
+        alert(`✅ تم إضافة الامتحان بنجاح!\nالعدد الإجمالي: ${examsDatabase.length} امتحان`);
+    }
+    
+    // تفعيل أزرار المستويات
+    document.querySelectorAll('.level-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+            document.querySelectorAll('.level-btn').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            currentLevel = btn.dataset.level;
+            renderExams();
+        });
+    });
+    
+    // البحث عند الضغط على Enter
+    document.getElementById('searchInput').addEventListener('keypress', (e) => {
+        if (e.key === 'Enter') searchExams();
+    });
+    
+    // إظهار لوحة التحكم (5 نقرات سريعة على الهيدر)
+    let clickCount = 0;
+    let clickTimer;
+    document.querySelector('.header').addEventListener('click', () => {
+        clickCount++;
+        clearTimeout(clickTimer);
+        clickTimer = setTimeout(() => { clickCount = 0; }, 1000);
+        if (clickCount === 5) {
+            document.getElementById('adminSection').style.display = 'block';
+            alert('🔓 تم فتح لوحة تحكم المدير');
+            clickCount = 0;
+        }
+    });
+    
+    // تهيئة الموقع
+    loadData();
+    renderExams();
+    
+    console.log('🚀 موقع الامتحانات المغربية جاهز للعمل!');
+    console.log(`📊 عدد الامتحانات: ${examsDatabase.length}`);
+</script>
+</body>
+</html>
